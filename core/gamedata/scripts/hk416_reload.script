@@ -1,0 +1,129 @@
+-- HK416 / SCAR / Glock animation mutator (aimed ammo checks, reload variants),
+-- CAG conversion kit handler, and independent M600V flashlight bone toggle (base_light).
+local last = {}
+local light_hidden = {}
+local LIGHT_BONE = "base_light"
+
+local function pick(anm_table, item)
+	local sec, base = item:section(), anm_table.anm_name
+	-- ammo-check mods rename the inspect to plain anm_ammo_check* after uni_anim_core's _aim suffix (priority 1.3), so aimed checks lost their ADS clip
+	if base:find("^anm_ammo_check") and not base:find("_aim$") and ini_sys:r_string_ex(sec, "hk416_idle") then
+		local w = item:cast_Weapon()
+		if w and w:IsZoomed() and animation_common.has_animation(sec, base .. "_aim") then
+			anm_table.anm_name = base .. "_aim"
+			printf("[hk416_reload] %s %s -> %s_aim (aimed)", sec, base, base)
+		end
+		return
+	end
+	local list = ini_sys:r_string_ex(sec, "hk416_variants_" .. base)
+	if not list then return end
+	local names = str_explode(list, ",")
+	local key, i = sec .. base, math.random(#names)
+	if #names > 1 and names[i] == last[key] then i = i % #names + 1 end
+	if not animation_common.has_animation(sec, names[i]) then return end -- the engine refuses a missing alias
+	last[key] = names[i]
+	anm_table.anm_name = names[i]
+	printf("[hk416_reload] %s %s -> %s", sec, base, names[i])
+end
+
+-- Independent M600V flashlight module toggle (base_light bone, separate from NGAL base_laser)
+local function base_section_of(obj)
+	if not obj then return nil end
+	local sec = obj:section()
+	if not sec then return nil end
+	local par = ini_sys:r_string_ex(sec, "parent_section")
+	return (par and par ~= "") and par or sec
+end
+
+local function supports_light_toggle(obj)
+	if not (obj and IsWeapon and IsWeapon(obj) and db and db.actor) then return false end
+	local p = obj:parent()
+	if not p or p:id() ~= db.actor:id() then return false end
+	local base = base_section_of(obj)
+	if not (base and ini_sys:r_bool_ex(base, "hk416_light_toggle", false)) then return false end
+	local ok, id = pcall(function() return obj:bone_id(LIGHT_BONE, true) end)
+	return ok and type(id) == "number" and id >= 0 and id ~= 65535 and id ~= 4294967295
+end
+
+local function refresh_light_bone(obj)
+	if not supports_light_toggle(obj) then return end
+	local key = base_section_of(obj)
+	pcall(obj.set_bone_visible, obj, LIGHT_BONE, not (key and light_hidden[key] == true), true, true)
+end
+
+local function play_rail_snd(attach)
+	if not (db and db.actor) then return end
+	local snd = sound_object(attach and "interface\\inv_attach_rail" or "interface\\inv_detach_rail")
+	snd:play(db.actor, 0, sound_object.s2d)
+end
+
+function hide_light(obj)
+	if not supports_light_toggle(obj) then return end
+	local key = base_section_of(obj)
+	if key then light_hidden[key] = true end
+	refresh_light_bone(obj)
+	play_rail_snd(false)
+end
+
+function show_light(obj)
+	if not supports_light_toggle(obj) then return end
+	local key = base_section_of(obj)
+	if key then light_hidden[key] = nil end
+	refresh_light_bone(obj)
+	play_rail_snd(true)
+end
+
+local function menu_toggle_light(obj)
+	if not supports_light_toggle(obj) then return end
+	local key = base_section_of(obj)
+	return (key and light_hidden[key]) and "st_hk416_show_light" or "st_hk416_hide_light"
+end
+
+local function toggle_light(obj)
+	if not supports_light_toggle(obj) then return end
+	local key = base_section_of(obj)
+	if key and light_hidden[key] then show_light(obj) else hide_light(obj) end
+end
+
+local function actor_item_to_slot(obj) refresh_light_bone(obj) end
+local function actor_on_changed_slot() refresh_light_bone(db.actor and db.actor:active_item()) end
+local function actor_on_weapon_zoom_type_changed(obj) refresh_light_bone(obj) end
+local function ActorMenu_on_item_focus_receive(obj) refresh_light_bone(obj) end
+
+local function save_state(mdata) mdata.hk416_light_hidden = light_hidden end
+local function load_state(mdata) light_hidden = mdata.hk416_light_hidden or {} end
+
+local KIT_CONV = { wpn_hk416d_hk416_cag_kit = "wpn_hk416_cag", wpn_hk416d_14_hk416_cag_kit = "wpn_hk416_cag" }
+local function actor_on_item_take(obj)
+	if not obj then return end
+	local dst = KIT_CONV[obj:section()]
+	if not dst then return end
+	local id = obj:id()
+	CreateTimeEvent("hk416_kit", "conv_" .. id, 0, function()
+		local se = alife_object(id)
+		if se and KIT_CONV[se:section_name()] then
+			alife_clone_weapon(se, dst)
+		end
+		return true
+	end)
+end
+
+local function actor_on_first_update()
+	last = {}
+	refresh_light_bone(db.actor and db.actor:active_item())
+end
+
+function on_game_start()
+	animation_common.add_anim_mutator(pick, 3.9, nil, "hk416_reload") -- after the suffix mutators, before anm_variants (4)
+	if custom_functor_autoinject then
+		custom_functor_autoinject.add_functor("hk416_hide_light", menu_toggle_light, menu_toggle_light, nil, toggle_light, true)
+	end
+	RegisterScriptCallback("save_state", save_state)
+	RegisterScriptCallback("load_state", load_state)
+	RegisterScriptCallback("actor_item_to_slot", actor_item_to_slot)
+	RegisterScriptCallback("actor_on_changed_slot", actor_on_changed_slot)
+	RegisterScriptCallback("actor_on_weapon_zoom_type_changed", actor_on_weapon_zoom_type_changed)
+	RegisterScriptCallback("ActorMenu_on_item_focus_receive", ActorMenu_on_item_focus_receive)
+	RegisterScriptCallback("actor_on_item_take", actor_on_item_take)
+	RegisterScriptCallback("actor_on_first_update", actor_on_first_update)
+end

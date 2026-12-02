@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<string_table>
+	<string id="st_wpn_hk416_cag"><text>HK416D CAG</text></string>
+	<string id="st_wpn_hk416_cag_descr"><text>An HK416D with a 10-inch Geissele rail, angled foregrip, functional green NGAL laser, M600V light, KAC flip-up irons, and modular rail optics/suppressor support.</text></string>
+	<string id="st_wpn_hk416d"><text>HK416D 10.4"</text></string>
+	<string id="st_wpn_hk416d_descr"><text>Heckler &amp; Koch HK416D 10.4-inch short-barreled carbine with quad Picatinny handguard, black LMT SOPMOD stock, KAC flip-up irons, and modular direct-rail optics/suppressor support. Accepts the HK416D CAG Conversion Kit.</text></string>
+	<string id="st_wpn_hk416d_14"><text>HK416D 14.5" FDE</text></string>
+	<string id="st_wpn_hk416d_14_descr"><text>Heckler &amp; Koch HK416D 14.5-inch carbine with quad Picatinny handguard, FDE pistol grip and LMT SOPMOD stock, KAC flip-up irons, and modular direct-rail optics/suppressor support. Accepts the HK416D CAG Conversion Kit.</text></string>
+	<string id="st_addon_hk416_cag_kit"><text>HK416D CAG Conversion Kit</text></string>
+	<string id="st_addon_hk416_cag_kit_descr"><text>Converts a standard HK416D into the Delta Force CAG configuration with a 10-inch Geissele SMR rail, tan receiver furniture, AFG2 angled foregrip, functional green NGAL laser, M600V light, and Wilcox riser optics support.</text></string>
+	<string id="st_addon_romeo4_magd"><text>SIG Sauer ROMEO4T + G33 3x Magnifier</text></string>
+	<string id="st_addon_romeo4_magd_descr"><text>Compact SIG Sauer ROMEO4T red-dot sight paired with a 3x EOTech G33 flip-to-side magnifier. Features 6 selectable reticle patterns and seamless 1x/3x switching.</text></string>
+	<string id="st_hk416_hide_light"><text>hide flashlight</text></string>
+	<string id="st_hk416_show_light"><text>show flashlight</text></string>
+</string_table>

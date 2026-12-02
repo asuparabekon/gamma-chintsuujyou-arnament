@@ -1,0 +1,147 @@
+[wpn_scar_siber_snd_shoot]
+snd_1_layer = weapons\_gunfire\mono\wpn_scar_siber\close_1
+snd_1_layer1 = weapons\_gunfire\mono\wpn_scar_siber\close_2
+snd_1_layer2 = weapons\_gunfire\mono\wpn_scar_siber\close_3
+snd_1_layer3 = weapons\_gunfire\mono\wpn_scar_siber\close_4
+snd_2_layer = weapons\_gunfire\mono\wpn_scar_siber\med
+snd_3_layer = weapons\_gunfire\mono\wpn_scar_siber\far
+[wpn_scar_siber_snd_shoot_actor]:wpn_scar_snd_shoot_actor
+snd_1_layer = weapons\_gunfire\stereo\wpn_scar_siber\close_1
+snd_1_layer1 = weapons\_gunfire\stereo\wpn_scar_siber\close_2
+snd_1_layer2 = weapons\_gunfire\stereo\wpn_scar_siber\close_3
+snd_1_layer3 = weapons\_gunfire\stereo\wpn_scar_siber\close_4
+[wpn_scar_siber_snd_shoot_actor_int]:int_wpn_scar_snd_shoot_actor
+snd_1_layer = weapons\_gunfire\stereo\wpn_scar_siber\close_1
+snd_1_layer1 = weapons\_gunfire\stereo\wpn_scar_siber\close_2
+snd_1_layer2 = weapons\_gunfire\stereo\wpn_scar_siber\close_3
+snd_1_layer3 = weapons\_gunfire\stereo\wpn_scar_siber\close_4
+[wpn_scar_siber_snd_silenced]:wpn_scar_wstfg_snd_silenced
+snd_1_layer = weapons\_gunfire\mono\wpn_scar_siber\sd_close_1
+snd_1_layer1 = weapons\_gunfire\mono\wpn_scar_siber\sd_close_2
+snd_1_layer2 = weapons\_gunfire\mono\wpn_scar_siber\sd_close_3
+snd_1_layer3 = weapons\_gunfire\mono\wpn_scar_siber\sd_close_4
+snd_2_layer = weapons\_gunfire\mono\wpn_scar_siber\sd_med
+snd_3_layer = weapons\_gunfire\mono\wpn_scar_siber\sd_far
+[wpn_scar_siber_snd_silenced_actor]:wpn_scar_wstfg_snd_silenced_actor
+snd_1_layer = weapons\_gunfire\stereo\wpn_scar_siber\sd_close_1
+snd_1_layer1 = weapons\_gunfire\stereo\wpn_scar_siber\sd_close_2
+snd_1_layer2 = weapons\_gunfire\stereo\wpn_scar_siber\sd_close_3
+snd_1_layer3 = weapons\_gunfire\stereo\wpn_scar_siber\sd_close_4
+[wpn_scar_siber_snd_silenced_actor_int]:int_wpn_scar_wstfg_snd_silenced_actor
+snd_1_layer = weapons\_gunfire\stereo\wpn_scar_siber\sd_close_1
+snd_1_layer1 = weapons\_gunfire\stereo\wpn_scar_siber\sd_close_2
+snd_1_layer2 = weapons\_gunfire\stereo\wpn_scar_siber\sd_close_3
+snd_1_layer3 = weapons\_gunfire\stereo\wpn_scar_siber\sd_close_4
+; the template gun of earlier builds, so a save holding one still loads
+[wpn_m4scar_scar]:wpn_scar_siber
+
+![wpn_scar_siber]
+shell_particles = weapons\762x51
+mag_check_ui_mag_bone = bullets
+mag_check_ui_mag_bone_empty = magazin
+snd_shoot = wpn_scar_siber_snd_shoot
+snd_shoot_actor = wpn_scar_siber_snd_shoot_actor
+snd_shoot_actor_indoor = wpn_scar_siber_snd_shoot_actor_int
+snd_empty = weapons\_gunfire\mono\wpn_scar_siber\dry_1
+snd_empty1 = weapons\_gunfire\mono\wpn_scar_siber\dry_2
+snd_empty2 = weapons\_gunfire\mono\wpn_scar_siber\dry_3
+snd_silncer_shot = wpn_scar_siber_snd_silenced
+snd_silncer_shot_actor = wpn_scar_siber_snd_silenced_actor
+snd_silncer_shot_actor_indoor = wpn_scar_siber_snd_silenced_actor_int
+snd_reload = $no_sound
+snd_reload_empty = $no_sound
+snd_reload_misfire = $no_sound
+snd_bore = $no_sound
+snd_draw = $no_sound
+snd_holster = $no_sound
+snd_reload1 = $no_sound
+snd_reload_empty1 = $no_sound
+scripted_snd_reload = weapons\wpn_scar_siber\scp_reload_0
+scripted_snd_reload_variant1 = weapons\wpn_scar_siber\scp_reload_1
+scripted_snd_reload_first = weapons\wpn_scar_siber\scp_reload_0
+scripted_snd_reload_aim = weapons\wpn_scar_siber\scp_reload_0
+scripted_snd_reload_aim_variant1 = weapons\wpn_scar_siber\scp_reload_1
+scripted_snd_reload_aim_first = weapons\wpn_scar_siber\scp_reload_0
+scripted_snd_reload_empty = weapons\wpn_scar_siber\scp_empty_0
+scripted_snd_reload_empty_variant1 = weapons\wpn_scar_siber\scp_empty_1
+scripted_snd_reload_empty_first = weapons\wpn_scar_siber\scp_empty_0
+scripted_snd_reload_empty_aim = weapons\wpn_scar_siber\scp_empty_0
+scripted_snd_reload_empty_aim_variant1 = weapons\wpn_scar_siber\scp_empty_1
+scripted_snd_reload_empty_aim_first = weapons\wpn_scar_siber\scp_empty_0
+scripted_snd_show = weapons\wpn_scar_siber\scp_show
+scripted_snd_hide = weapons\wpn_scar_siber\scp_hide
+scripted_snd_bore = weapons\wpn_scar_siber\scp_inspect
+scripted_snd_ammo_check = weapons\wpn_scar_siber\scp_mag_full
+scripted_snd_ammo_check_aim = weapons\wpn_scar_siber\scp_mag_full
+scripted_snd_show_empty = weapons\wpn_scar_siber\scp_show
+scripted_snd_hide_empty = weapons\wpn_scar_siber\scp_hide
+scripted_snd_bore_empty = weapons\wpn_scar_siber\scp_inspect
+scripted_snd_ammo_check_empty = weapons\wpn_scar_siber\scp_mag_empty
+scripted_snd_ammo_check_empty_aim = weapons\wpn_scar_siber\scp_mag_empty
+scripted_snd_reload_misfire = weapons\wpn_scar_siber\scp_empty_0
+scripted_snd_reload_misfire_aim = weapons\wpn_scar_siber\scp_empty_0
+hk416_variants_anm_reload = anm_reload_first, anm_reload_variant1
+hk416_variants_anm_reload_aim = anm_reload_aim_first, anm_reload_aim_variant1
+hk416_variants_anm_reload_empty = anm_reload_empty_first, anm_reload_empty_variant1
+hk416_variants_anm_reload_empty_aim = anm_reload_empty_aim_first, anm_reload_empty_aim_variant1
+hk416_idle = true
+scripted_snd_show_w_gl = weapons\generic\scar_draw
+scripted_snd_show_empty_w_gl = weapons\generic\scar_draw
+scripted_snd_hide_w_gl = weapons\generic\scar_holster
+scripted_snd_hide_empty_w_gl = weapons\generic\scar_holster
+scripted_snd_reload_w_gl = weapons\scar_yang_prince\scar_reload
+scripted_snd_reload_empty_w_gl = weapons\scar_yang_prince\scar_reload_empty
+scripted_snd_reload_misfire_w_gl = weapons\scar_yang_prince\scar_misfire
+
+![wpn_scar_siber_hud]
+shell_bone = gilza
+shell_dir = 0, 1, 0
+shell_point = 0, 0, 0
+base_hud_offset_pos = -0.022724, -0.008433, -0.019052
+base_hud_offset_pos_16x9 = -0.022724, -0.008433, -0.019052
+base_hud_offset_rot = 0, 0, 0
+base_hud_offset_rot_16x9 = 0, 0, 0
+anm_idle = scp_idle, scp_w_idle
+anm_idle_aim = scp_aim, scp_w_idle
+anm_idle_moving = scp_walk, scp_w_idle, 0.9
+anm_idle_moving_crouch = scp_crouch, scp_w_idle, 0.7
+anm_idle_aim_moving = scp_aim, scp_w_idle
+anm_idle_aim_moving_crouch = scp_aim, scp_w_idle
+anm_idle_sprint = scp_idle, scp_w_idle
+anm_show = scp_show, scp_w_idle
+anm_hide = scp_hide, scp_w_idle
+anm_bore = scp_inspect, scp_w_idle
+anm_ammo_check = scp_mag_full, scp_mag_full
+anm_ammo_check_aim = scp_mag_full_aim, scp_mag_full_aim
+anm_idle_empty = scp_idle, scp_w_idle_empty
+anm_idle_aim_empty = scp_aim, scp_w_idle_empty
+anm_idle_moving_empty = scp_walk, scp_w_idle_empty, 0.9
+anm_idle_moving_crouch_empty = scp_crouch, scp_w_idle_empty, 0.7
+anm_idle_aim_moving_empty = scp_aim, scp_w_idle_empty
+anm_idle_aim_moving_crouch_empty = scp_aim, scp_w_idle_empty
+anm_idle_sprint_empty = scp_idle, scp_w_idle_empty
+anm_show_empty = scp_show, scp_w_idle_empty
+anm_hide_empty = scp_hide, scp_w_idle_empty
+anm_bore_empty = scp_inspect, scp_w_idle_empty
+anm_ammo_check_empty = scp_mag_empty, scp_mag_empty
+anm_ammo_check_empty_aim = scp_mag_empty_aim, scp_mag_empty_aim
+anm_shots = scp_shoot, scp_shoot
+anm_shots_aim = scp_shoot_aim, scp_shoot
+anm_shot_l = scp_shoot, scp_shoot_last
+anm_shot_l_aim = scp_shoot_aim, scp_shoot_last
+anm_shots_aim_l = scp_shoot_aim, scp_shoot_last
+anm_reload = scp_reload_0, scp_reload_0
+anm_reload_aim = scp_reload_0_aim, scp_reload_0
+anm_reload_variant1 = scp_reload_1, scp_reload_1
+anm_reload_aim_variant1 = scp_reload_1_aim, scp_reload_1
+anm_reload_first = scp_reload_0, scp_reload_0
+anm_reload_aim_first = scp_reload_0_aim, scp_reload_0
+anm_reload_empty = scp_empty_0, scp_empty_0
+anm_reload_empty_aim = scp_empty_0_aim, scp_empty_0
+anm_reload_empty_variant1 = scp_empty_1, scp_empty_1
+anm_reload_empty_aim_variant1 = scp_empty_1_aim, scp_empty_1
+anm_reload_empty_first = scp_empty_0, scp_empty_0
+anm_reload_empty_aim_first = scp_empty_0_aim, scp_empty_0
+anm_reload_misfire = scp_empty_0, scp_empty_0
+anm_reload_misfire_aim = scp_empty_0_aim, scp_empty_0
+

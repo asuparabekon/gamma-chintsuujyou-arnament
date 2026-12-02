@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
+	<moduleName>Chintsuujyou Armament</moduleName>
+	<requiredInstallFiles>
+		<folder source="core" destination="" priority="0"/>
+	</requiredInstallFiles>
+	<installSteps order="Explicit">
+		<installStep name="Options">
+			<optionalFileGroups order="Explicit">
+				<group name="Guns" type="SelectAtLeastOne">
+					<plugins order="Explicit">
+					<plugin name="HK416">
+						<description>HK416D CAG, HK416D 10.4", HK416D 14.5" FDE and the CAG conversion kit.</description>
+						<files><folder source="hk416" destination="" priority="0"/></files>
+						<conditionFlags>
+							<flag name="hk416">On</flag>
+						</conditionFlags>
+						<typeDescriptor><type name="Recommended"/></typeDescriptor>
+					</plugin>
+					<plugin name="SCAR-H">
+						<description>New animations and sounds for GAMMA's SCAR-H. Its spawns are GAMMA's own.</description>
+						<files><folder source="scar" destination="" priority="0"/></files>
+						<conditionFlags>
+							<flag name="scar">On</flag>
+						</conditionFlags>
+						<typeDescriptor><type name="Recommended"/></typeDescriptor>
+					</plugin>
+					<plugin name="Glock 19 Gen 5">
+						<description>A Glock 19 Gen 5 with its own animations.</description>
+						<files><folder source="glock" destination="" priority="0"/></files>
+						<conditionFlags>
+							<flag name="glock">On</flag>
+						</conditionFlags>
+						<typeDescriptor><type name="Recommended"/></typeDescriptor>
+					</plugin>
+					</plugins>
+				</group>
+				<group name="Spawns" type="SelectExactlyOne">
+					<plugins order="Explicit">
+					<plugin name="World spawns">
+						<description>Traders sell the guns (and the CAG kit), NPCs carry them and stashes can hold the Glock.</description>
+						<conditionFlags>
+							<flag name="spawns">On</flag>
+						</conditionFlags>
+						<typeDescriptor><type name="Recommended"/></typeDescriptor>
+					</plugin>
+					<plugin name="Debug spawn only">
+						<description>No trader, NPC or stash entries. Get the guns from the debug menu.</description>
+						<conditionFlags>
+							<flag name="spawns">Off</flag>
+						</conditionFlags>
+						<typeDescriptor><type name="Optional"/></typeDescriptor>
+					</plugin>
+					</plugins>
+				</group>
+			</optionalFileGroups>
+		</installStep>
+	</installSteps>
+	<conditionalFileInstalls>
+		<patterns>
+		<pattern>
+			<dependencies operator="And">
+				<flagDependency flag="hk416" value="On"/>
+				<flagDependency flag="spawns" value="On"/>
+			</dependencies>
+			<files><folder source="hk416_spawns" destination="" priority="0"/></files>
+		</pattern>
+		<pattern>
+			<dependencies operator="And">
+				<flagDependency flag="glock" value="On"/>
+				<flagDependency flag="spawns" value="On"/>
+			</dependencies>
+			<files><folder source="glock_spawns" destination="" priority="0"/></files>
+		</pattern>
+		</patterns>
+	</conditionalFileInstalls>
+</config>
