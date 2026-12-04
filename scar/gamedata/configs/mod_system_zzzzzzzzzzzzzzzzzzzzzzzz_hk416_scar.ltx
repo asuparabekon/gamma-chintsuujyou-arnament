@@ -69,17 +69,25 @@ scripted_snd_reload_empty_aim = weapons\wpn_scar_siber\scp_empty_0
 scripted_snd_reload_empty_aim_variant1 = weapons\wpn_scar_siber\scp_empty_1
 scripted_snd_reload_empty_aim_first = weapons\wpn_scar_siber\scp_empty_0
 scripted_snd_show = weapons\wpn_scar_siber\scp_show
+scripted_snd_show_jammed = weapons\wpn_scar_siber\scp_show
 scripted_snd_hide = weapons\wpn_scar_siber\scp_hide
+scripted_snd_hide_jammed = weapons\wpn_scar_siber\scp_hide
 scripted_snd_bore = weapons\wpn_scar_siber\scp_inspect
+scripted_snd_bore_jammed = weapons\wpn_scar_siber\scp_jam_look
 scripted_snd_ammo_check = weapons\wpn_scar_siber\scp_mag_full
+scripted_snd_ammo_check_jammed = weapons\wpn_scar_siber\scp_mag_full
 scripted_snd_ammo_check_aim = weapons\wpn_scar_siber\scp_mag_full
+scripted_snd_ammo_check_aim_jammed = weapons\wpn_scar_siber\scp_mag_full
 scripted_snd_show_empty = weapons\wpn_scar_siber\scp_show
+scripted_snd_show_empty_jammed = weapons\wpn_scar_siber\scp_show
 scripted_snd_hide_empty = weapons\wpn_scar_siber\scp_hide
+scripted_snd_hide_empty_jammed = weapons\wpn_scar_siber\scp_hide
 scripted_snd_bore_empty = weapons\wpn_scar_siber\scp_inspect
+scripted_snd_bore_empty_jammed = weapons\wpn_scar_siber\scp_jam_look
 scripted_snd_ammo_check_empty = weapons\wpn_scar_siber\scp_mag_empty
 scripted_snd_ammo_check_empty_aim = weapons\wpn_scar_siber\scp_mag_empty
-scripted_snd_reload_misfire = weapons\wpn_scar_siber\scp_empty_0
-scripted_snd_reload_misfire_aim = weapons\wpn_scar_siber\scp_empty_0
+scripted_snd_reload_misfire = weapons\wpn_scar_siber\scp_mag_clear
+scripted_snd_reload_misfire_aim = weapons\wpn_scar_siber\scp_mag_clear
 hk416_variants_anm_reload = anm_reload_first, anm_reload_variant1
 hk416_variants_anm_reload_aim = anm_reload_aim_first, anm_reload_aim_variant1
 hk416_variants_anm_reload_empty = anm_reload_empty_first, anm_reload_empty_variant1
@@ -102,27 +110,47 @@ base_hud_offset_pos_16x9 = -0.022724, -0.008433, -0.019052
 base_hud_offset_rot = 0, 0, 0
 base_hud_offset_rot_16x9 = 0, 0, 0
 anm_idle = scp_idle, scp_w_idle
+anm_idle_jammed = scp_idle, scp_w_idle_jammed
 anm_idle_aim = scp_aim, scp_w_idle
+anm_idle_aim_jammed = scp_aim, scp_w_idle_jammed
 anm_idle_moving = scp_walk, scp_w_idle, 0.9
+anm_idle_moving_jammed = scp_walk, scp_w_idle_jammed, 0.9
 anm_idle_moving_crouch = scp_crouch, scp_w_idle, 0.7
+anm_idle_moving_crouch_jammed = scp_crouch, scp_w_idle_jammed, 0.7
 anm_idle_aim_moving = scp_aim, scp_w_idle
+anm_idle_aim_moving_jammed = scp_aim, scp_w_idle_jammed
 anm_idle_aim_moving_crouch = scp_aim, scp_w_idle
+anm_idle_aim_moving_crouch_jammed = scp_aim, scp_w_idle_jammed
 anm_idle_sprint = scp_idle, scp_w_idle
+anm_idle_sprint_jammed = scp_idle, scp_w_idle_jammed
 anm_show = scp_show, scp_w_idle
+anm_show_jammed = scp_show, scp_w_idle_jammed
 anm_hide = scp_hide, scp_w_idle
+anm_hide_jammed = scp_hide, scp_w_idle_jammed
 anm_bore = scp_inspect, scp_w_idle
+anm_bore_jammed = scp_jam_look, scp_w_idle_jammed
 anm_ammo_check = scp_mag_full, scp_mag_full
 anm_ammo_check_aim = scp_mag_full_aim, scp_mag_full_aim
 anm_idle_empty = scp_idle, scp_w_idle_empty
+anm_idle_empty_jammed = scp_idle, scp_w_idle_jammed
 anm_idle_aim_empty = scp_aim, scp_w_idle_empty
+anm_idle_aim_empty_jammed = scp_aim, scp_w_idle_jammed
 anm_idle_moving_empty = scp_walk, scp_w_idle_empty, 0.9
+anm_idle_moving_empty_jammed = scp_walk, scp_w_idle_jammed, 0.9
 anm_idle_moving_crouch_empty = scp_crouch, scp_w_idle_empty, 0.7
+anm_idle_moving_crouch_empty_jammed = scp_crouch, scp_w_idle_jammed, 0.7
 anm_idle_aim_moving_empty = scp_aim, scp_w_idle_empty
+anm_idle_aim_moving_empty_jammed = scp_aim, scp_w_idle_jammed
 anm_idle_aim_moving_crouch_empty = scp_aim, scp_w_idle_empty
+anm_idle_aim_moving_crouch_empty_jammed = scp_aim, scp_w_idle_jammed
 anm_idle_sprint_empty = scp_idle, scp_w_idle_empty
+anm_idle_sprint_empty_jammed = scp_idle, scp_w_idle_jammed
 anm_show_empty = scp_show, scp_w_idle_empty
+anm_show_empty_jammed = scp_show, scp_w_idle_jammed
 anm_hide_empty = scp_hide, scp_w_idle_empty
+anm_hide_empty_jammed = scp_hide, scp_w_idle_jammed
 anm_bore_empty = scp_inspect, scp_w_idle_empty
+anm_bore_empty_jammed = scp_jam_look, scp_w_idle_jammed
 anm_ammo_check_empty = scp_mag_empty, scp_mag_empty
 anm_ammo_check_empty_aim = scp_mag_empty_aim, scp_mag_empty_aim
 anm_shots = scp_shoot, scp_shoot
@@ -142,6 +170,84 @@ anm_reload_empty_variant1 = scp_empty_1, scp_empty_1
 anm_reload_empty_aim_variant1 = scp_empty_1_aim, scp_empty_1
 anm_reload_empty_first = scp_empty_0, scp_empty_0
 anm_reload_empty_aim_first = scp_empty_0_aim, scp_empty_0
-anm_reload_misfire = scp_empty_0, scp_empty_0
-anm_reload_misfire_aim = scp_empty_0_aim, scp_empty_0
+anm_ammo_check_jammed = scp_mag_full, scp_mag_full_jammed
+anm_ammo_check_aim_jammed = scp_mag_full_aim, scp_mag_full_jammed_aim
+anm_reload_misfire = scp_mag_clear, scp_mag_clear
+anm_reload_misfire_aim = scp_mag_clear_aim, scp_mag_clear
 
+aim_hud_offset_pos = -0.071960, 0.008410, -0.080000
+aim_hud_offset_pos_16x9 = -0.071960, 0.008410, -0.080000
+aim_hud_offset_rot = -0.003910, -0.000049, 0.003000
+aim_hud_offset_rot_16x9 = -0.003910, -0.000049, 0.003000
+
+![wpn_scar_siber_bossxe_hud]
+aim_hud_offset_rot = 0.000089, -0.000049, 0.003000
+aim_hud_offset_rot_16x9 = 0.000089, -0.000049, 0.003000
+
+![wpn_scar_siber_devo_hud]
+aim_hud_offset_rot = 0.000089, -0.000049, 0.003000
+aim_hud_offset_rot_16x9 = 0.000089, -0.000049, 0.003000
+
+![wpn_scar_siber_e0t2_magd_hud]
+aim_hud_offset_rot = 0.000089, -0.000049, 0.003000
+aim_hud_offset_rot_16x9 = 0.000089, -0.000049, 0.003000
+
+![wpn_scar_siber_e0t2_magd_off_hud]
+aim_hud_offset_rot = 0.000089, -0.000049, 0.003000
+aim_hud_offset_rot_16x9 = 0.000089, -0.000049, 0.003000
+
+![wpn_scar_siber_echo1_hud]
+aim_hud_offset_rot = 0.000089, -0.000049, 0.003000
+aim_hud_offset_rot_16x9 = 0.000089, -0.000049, 0.003000
+
+![wpn_scar_siber_exps3_hud]
+aim_hud_offset_rot = 0.000089, -0.000049, 0.003000
+aim_hud_offset_rot_16x9 = 0.000089, -0.000049, 0.003000
+
+![wpn_scar_siber_gee36_hud]
+aim_hud_offset_rot = 0.000089, -0.000049, 0.003000
+aim_hud_offset_rot_16x9 = 0.000089, -0.000049, 0.003000
+
+![wpn_scar_siber_hamr_hud]
+aim_hud_offset_rot = 0.000089, -0.000049, 0.003000
+aim_hud_offset_rot_16x9 = 0.000089, -0.000049, 0.003000
+
+![wpn_scar_siber_hco_hud]
+aim_hud_offset_rot = 0.000089, -0.000049, 0.003000
+aim_hud_offset_rot_16x9 = 0.000089, -0.000049, 0.003000
+
+![wpn_scar_siber_he510_hud]
+aim_hud_offset_rot = 0.000089, -0.000049, 0.003000
+aim_hud_offset_rot_16x9 = 0.000089, -0.000049, 0.003000
+
+![wpn_scar_siber_march_f_shorty_alt_hud]
+aim_hud_offset_rot = 0.000089, -0.000049, 0.003000
+aim_hud_offset_rot_16x9 = 0.000089, -0.000049, 0.003000
+
+![wpn_scar_siber_march_f_shorty_hud]
+aim_hud_offset_rot = 0.000089, -0.000049, 0.003000
+aim_hud_offset_rot_16x9 = 0.000089, -0.000049, 0.003000
+
+![wpn_scar_siber_razorhd_hud]
+aim_hud_offset_rot = 0.000089, -0.000049, 0.003000
+aim_hud_offset_rot_16x9 = 0.000089, -0.000049, 0.003000
+
+![wpn_scar_siber_romeo8_hud]
+aim_hud_offset_rot = 0.000089, -0.000049, 0.003000
+aim_hud_offset_rot_16x9 = 0.000089, -0.000049, 0.003000
+
+![wpn_scar_siber_t12_hud]
+aim_hud_offset_rot = 0.000089, -0.000049, 0.003000
+aim_hud_offset_rot_16x9 = 0.000089, -0.000049, 0.003000
+
+![wpn_scar_siber_tac30_hud]
+aim_hud_offset_rot = 0.000089, -0.000049, 0.003000
+aim_hud_offset_rot_16x9 = 0.000089, -0.000049, 0.003000
+
+![wpn_scar_siber_uh1_magd_hud]
+aim_hud_offset_rot = 0.000089, -0.000049, 0.003000
+aim_hud_offset_rot_16x9 = 0.000089, -0.000049, 0.003000
+
+![wpn_scar_siber_uh1_magd_off_hud]
+aim_hud_offset_rot = 0.000089, -0.000049, 0.003000
+aim_hud_offset_rot_16x9 = 0.000089, -0.000049, 0.003000

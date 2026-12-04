@@ -1,17 +1,133 @@
--- HK416 / SCAR / Glock animation mutator (aimed ammo checks, reload variants),
--- CAG conversion kit handler, and independent M600V flashlight bone toggle (base_light).
+-- HK416 / SCAR / Glock: animation picks (aimed ammo checks, reload variants), WPO jam handling,
+-- the CAG conversion kit and the M600V flashlight toggle (base_light).
 local last = {}
 local light_hidden = {}
 local LIGHT_BONE = "base_light"
 
+-- WPO (arti_jamming) jams. Its trigger roll (state 1) blocks the shot, yet jam_animations shows a stovepipe of a case that was never fired.
+-- On these guns the shot goes off and the gun jams after it (state 2, like WPO's after-shot roll). The last round never jams.
+-- WPO's rolls are local to its file, so we hook them by temporarily replacing the functions it calls (swap) for one callback.
+local owed = {}      -- gun id -> true: jam after this shot
+local was = {}       -- gun id -> jam state before WPO's roll on this pull
+local swapped = {}   -- {table, name, original function} currently replaced
+local look_until = {}   -- gun id -> time_global() when the jammed inspect (anm_bore_jammed) ends
+local tiers = RegisterScriptCallbackPre and RegisterScriptCallbackPost   -- callback order around WPO's handlers needs GAMMA Patch's axr_main; without it WPO jams as stock
+
+local function ours(item) return item and ini_sys:r_string_ex(item:section(), "hk416_idle") end
+local function swap(t, name, f) swapped[#swapped + 1] = {t, name, t[name]}; t[name] = f end
+local function unswap() for i = #swapped, 1, -1 do swapped[i][1][swapped[i][2]] = swapped[i][3]; swapped[i] = nil end end
+
+local function before_fire_first(flags)      -- before arti_jamming's (registered in the pre tier)
+	unswap()
+	local item = db.actor:active_item()
+	if not (arti_jamming and ours(item)) then return end
+	local id = item:id()
+	owed[id] = nil      -- a pull that never fired leaves nothing pending
+	was[id] = arti_jamming.get_jammed(id)
+	-- jam_animations restarts the jammed inspect (and stacks its camera effect) on every trigger pull. Report the gun as fine until the inspect ends.
+	-- ("$cancel" doesn't work here: the engine plays the draw instead.)
+	if was[id] and jam_animations and (look_until[id] or 0) > time_global() then swap(jam_animations, "isMisfireWeapon", function() return false end) end
+	if was[id] then return end
+	-- Not jammed yet: WPO's trigger-roll branch calls jam_swearing, start_jammin, the empty click, its veto, then send_msg.
+	-- Undo the roll there: no click or message before the shot, and only WPO's own veto is reverted.
+	swap(arti_jamming, "jam_swearing", function()
+		local ret = flags.ret_value      -- as earlier handlers left it
+		swap(arti_jamming, "start_jammin", function() end)
+		swap(utils_obj, "play_sound", function() end)
+		swap(arti_jamming, "send_msg", function()
+			unswap()
+			arti_jamming.set_jam_status(id, nil)
+			flags.ret_value = ret
+			if item:get_ammo_in_magazine() == 1 then      -- last round: no jam
+				-- printf("[hk416_reload] %s trigger roll on the last round: no jam", item:section())
+				return
+			end
+			owed[id] = true
+			-- printf("[hk416_reload] %s trigger roll: the shot fires, then the gun jams", item:section())
+		end)
+	end)
+end
+
+local function actor_on_weapon_before_fire(flags)      -- after arti_jamming's (registered in the post tier)
+	unswap()
+	local item = db.actor:active_item()
+	if not (arti_jamming and ours(item)) then return end
+	local id = item:id()
+	if not was[id] or item:get_ammo_in_magazine() == 0 or item:weapon_in_grenade_mode() then return end
+	-- Already jammed: block the shot. WPO only blocks it after its once-a-second check (so not right after a weapon swap),
+	-- and its roll on every pull overwrites the jam with state 1: keep the original state.
+	if arti_jamming.get_jammed(id) ~= was[id] then arti_jamming.set_jam_status(id, was[id]) end
+	flags.ret_value = false
+	-- printf("[hk416_reload] %s trigger pulled on a jammed gun: stays jammed (state %s), no shot", item:section(), tostring(was[id]))
+end
+
+-- The engine's misfire (WPO state 4) arrives with the shot. On the last round that leaves an empty jammed gun, so clear it.
+local function actor_on_weapon_jammed()      -- after arti_jamming's (registered in the post tier)
+	local item = db.actor:active_item()
+	if not (arti_jamming and ours(item)) or item:get_ammo_in_magazine() > 0 then return end
+	item:cast_Weapon():SetMisfire(false)
+	arti_jamming.set_jam_status(item:id(), nil)
+	-- printf("[hk416_reload] %s misfire on the last round: no jam", item:section())
+end
+
+-- WPO rolls a jam after every shot, the last one included (the round still counts as loaded when the shot is reported).
+-- The jam roll is WPO's first random draw after a shot, so on the last round that draw is forced to miss. The part damage roll after it is untouched.
+local function fired_first(obj, item)      -- before arti_jamming's (registered in the pre tier)
+	unswap()
+	if arti_jamming and ours(item) and item:get_ammo_in_magazine() == 1 and not arti_jamming.get_jammed(item:id()) then
+		swap(arti_jamming, "math_random", function() unswap(); return math.huge end)
+	end
+end
+
+local function actor_on_weapon_fired(obj, item)      -- after arti_jamming's (registered in the post tier)
+	unswap()
+	if not (arti_jamming and ours(item)) then return end
+	local id = item:id()
+	if item:get_ammo_in_magazine() == 1 then      -- magazine now empty: no jam
+		owed[id] = nil
+		arti_jamming.set_jam_status(id, nil)
+		return
+	end
+	if owed[id] then
+		owed[id] = nil
+		if not arti_jamming.get_jammed(id) then      -- WPO's after-shot roll may already have jammed it (possibly worse)
+			arti_jamming.set_jam_status(id, 2)
+			arti_jamming.start_jammin(2)      -- same feedback as WPO's after-shot jam
+			arti_jamming.send_msg(game.translate_string("ui_st_jam"), 1)
+			-- printf("[hk416_reload] %s jammed on the shot fired", item:section())
+		end
+	end
+	-- WPO releases the trigger one shot late, so a burst would fire one round through a jammed gun
+	if arti_jamming.get_jammed(id) then level.release_action(bind_to_dik(key_bindings.kWPN_FIRE)) end
+end
+
 local function pick(anm_table, item)
 	local sec, base = item:section(), anm_table.anm_name
-	-- ammo-check mods rename the inspect to plain anm_ammo_check* after uni_anim_core's _aim suffix (priority 1.3), so aimed checks lost their ADS clip
-	if base:find("^anm_ammo_check") and not base:find("_aim$") and ini_sys:r_string_ex(sec, "hk416_idle") then
-		local w = item:cast_Weapon()
-		if w and w:IsZoomed() and animation_common.has_animation(sec, base .. "_aim") then
-			anm_table.anm_name = base .. "_aim"
-			printf("[hk416_reload] %s %s -> %s_aim (aimed)", sec, base, base)
+	local jam = arti_jamming and ours(item) and arti_jamming.get_jammed(item:id())
+	-- WPO cancels a reload on a jammed gun 0.1 s in by holstering (arti_jamming.cancel_reload), after the clip and its sound have started.
+	-- jam_animations plays the jammed inspect for the trigger roll above before this script lets the shot fire.
+	if jam and (anm_table.anm_state == 7 or (tiers and jam == 1 and not was[item:id()] and base:find("^anm_bore"))) then
+		anm_table.anm_name = "$cancel"
+		-- printf("[hk416_reload] %s %s not played: jam state %s", sec, base, tostring(jam))
+		return true
+	end
+	-- how long the jammed inspect runs (used by before_fire_first); any other motion ends it
+	if jam and base:find("^anm_bore") then
+		local now, name = time_global(), base:find("_jammed$") and base or base .. "_jammed"
+		look_until[item:id()] = now + game.get_motion_length(ini_sys:r_string_ex(sec, "hud") or sec, animation_common.has_animation(sec, name) and name or base, anm_table.anm_speed)
+		-- printf("[hk416_reload] %s look at the port: %s, until %s", sec, name, look_until[item:id()])
+	else
+		look_until[item:id()] = nil
+	end
+	-- ammo-check mods rename the inspect to plain anm_ammo_check* after uni_anim_core's _aim (1.3) and _jammed (2) suffixes, so aimed and jammed checks lost their clips
+	if base:find("^anm_ammo_check") and not base:find("_aim$") and not base:find("_jammed$") and ini_sys:r_string_ex(sec, "hk416_idle") then
+		local w, name = item:cast_Weapon(), base
+		if w and w:IsZoomed() and animation_common.has_animation(sec, name .. "_aim") then name = name .. "_aim" end
+		local jam = arti_jamming and arti_jamming.get_jammed(item:id())
+		if (jam == 2 or (jam ~= 3 and w and w:IsMisfire())) and animation_common.has_animation(sec, name .. "_jammed") then name = name .. "_jammed" end      -- uni_anim_core's own test
+		if name ~= base then
+			anm_table.anm_name = name
+			-- printf("[hk416_reload] %s %s -> %s", sec, base, name)
 		end
 		return
 	end
@@ -23,7 +139,7 @@ local function pick(anm_table, item)
 	if not animation_common.has_animation(sec, names[i]) then return end -- the engine refuses a missing alias
 	last[key] = names[i]
 	anm_table.anm_name = names[i]
-	printf("[hk416_reload] %s %s -> %s", sec, base, names[i])
+	-- printf("[hk416_reload] %s %s -> %s", sec, base, names[i])
 end
 
 -- Independent M600V flashlight module toggle (base_light bone, separate from NGAL base_laser)
@@ -126,4 +242,10 @@ function on_game_start()
 	RegisterScriptCallback("ActorMenu_on_item_focus_receive", ActorMenu_on_item_focus_receive)
 	RegisterScriptCallback("actor_on_item_take", actor_on_item_take)
 	RegisterScriptCallback("actor_on_first_update", actor_on_first_update)
+	if not tiers then return end
+	RegisterScriptCallbackPre("actor_on_weapon_before_fire", before_fire_first)
+	RegisterScriptCallbackPost("actor_on_weapon_before_fire", actor_on_weapon_before_fire)
+	RegisterScriptCallbackPre("actor_on_weapon_fired", fired_first)
+	RegisterScriptCallbackPost("actor_on_weapon_fired", actor_on_weapon_fired)
+	RegisterScriptCallbackPost("actor_on_weapon_jammed", actor_on_weapon_jammed)
 end

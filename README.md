@@ -24,6 +24,8 @@ Options:
 - **Guns**: install any of HK416, SCAR-H and Glock 19.
 - **Spawns**: *World spawns* adds the guns to traders, NPC loadouts and stashes, the way GAMMA's own HK416 and Glock 17 spawn. *Debug spawn only* leaves those out. Either way the guns are in the debug menu's item spawner.
 
+With the [Bodycam engine](https://github.com/asuparabekon/xray-monolith-bodycam) and its [GAMMA Patch](https://github.com/asuparabekon/xray-monolith-bodycam-gamma-compatibility-patch), WPO jams on these guns happen after the shot instead of blocking it, so the stuck case you see was really fired, and the last round never jams. On a regular GAMMA install, WPO jams them like any other gun.
+
 The mod also ships a patched `fluid_aim.script` (from Fluid Aim, included in GAMMA) so that a pistol draw timed to its own sound plays to the end instead of being cut off after 0.3 s.
 
 ## Credits
