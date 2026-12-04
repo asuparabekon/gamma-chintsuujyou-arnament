@@ -1,15 +1,13 @@
 name: Build MO2 archive
 
-# A push to main (or a manual run) replaces the rolling "latest" release; a v* tag publishes its own release.
+# A push to main whose commit is titled "Version X.Y" publishes release vX.Y as the latest; earlier releases stay.
 on:
   push:
     branches: [main]
-    tags: ['v*']
-  workflow_dispatch:
 
 concurrency:
-  group: release-${{ github.ref }}
-  cancel-in-progress: true
+  group: release
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -21,7 +19,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Version
+        run: |
+          set -eu
+          ver=$(git log -1 --format=%s | sed -n 's/^Version \([0-9][0-9.]*\)$/\1/p')
+          [ -n "$ver" ] || echo "Commit title is not \"Version X.Y\": no release."
+          echo "VER=$ver" >> "$GITHUB_ENV"
+
       - name: Check the installer layout
+        if: env.VER != ''
         run: |
           set -eu
           python3 -c "import xml.dom.minidom as m; m.parse('fomod/ModuleConfig.xml'); m.parse('fomod/info.xml')"
@@ -30,22 +36,16 @@ jobs:
           done
 
       - name: Pack
+        if: env.VER != ''
         run: |
           set -eu
-          if [ "$GITHUB_REF_TYPE" = tag ]; then name="Chintsuujyou-Armament-$GITHUB_REF_NAME.7z"; else name="Chintsuujyou-Armament.7z"; fi
+          name="Chintsuujyou-Armament-v$VER.7z"
           7z a -t7z -mx=5 -mmt=on "$name" fomod core hk416 hk416_spawns scar glock glock_spawns
           echo "ARCHIVE=$name" >> "$GITHUB_ENV"
           ls -l "$name"
 
       - name: Release
+        if: env.VER != ''
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          set -eu
-          if [ "$GITHUB_REF_TYPE" = tag ]; then
-            gh release create "$GITHUB_REF_NAME" "$ARCHIVE" --title "Chintsuujyou Armament ${GITHUB_REF_NAME#v}" --generate-notes
-          else
-            gh release delete latest --cleanup-tag --yes || true
-            gh release create latest "$ARCHIVE" --target "$GITHUB_SHA" --title "Chintsuujyou Armament (latest main)" \
-              --notes "Built from ${GITHUB_SHA::7}. Replaced on every push to main."
-          fi
+        run: gh release create "v$VER" "$ARCHIVE" --target "$GITHUB_SHA" --title "Chintsuujyou Armament $VER" --generate-notes --latest
